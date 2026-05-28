@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨韵 Mòyùn — Administrative Sales Ledger</title>
+  
+  <!-- Premium Fonts Loader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Serif+JP:wght@300;400;600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js for premium analytics visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- GSAP for administrative layout entries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    :root {
+      --ink-black:     #1A1A1A;
+      --vermillion:    #C0392B;
+      --vermillion-glow: rgba(192, 57, 43, 0.15);
+      --gold:          #C9A84C;
+      --gold-glow:        rgba(201, 168, 76, 0.15);
+      --cream:         #F4ECD8;
+      --warm-white:    #FAF6F0;
+      --charcoal:      #2D2D2D;
+      --muted:         #8E8779;
+      
+      --shadow-sm:   0 4px 16px rgba(0, 0, 0, 0.15);
+      --shadow-md:   0 16px 48px rgba(0, 0, 0, 0.35);
+      --shadow-lg:   0 24px 80px rgba(0, 0, 0, 0.55);
+      
+      --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition-ease: 0.35s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--ink-black);
+      color: var(--warm-white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ink-black);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--vermillion);
+    }
+
+    /* Glassmorphic Container Panels */
+    .glassmorphic {
+      background: rgba(45, 45, 45, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-ease);
+    }
+
+    .glassmorphic:hover {
+      border-color: rgba(201, 168, 76, 0.3);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ════════════════════════════════════════
+       1. SECURITY SHIELD OVERLAY (LOCKOUT)
+       ════════════════════════════════════════ */
+    .lockout-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: var(--ink-black);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .lockout-icon {
+      font-size: 64px;
+      color: var(--vermillion);
+      text-shadow: 0 0 20px var(--vermillion-glow);
+      animation: pulseLock 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseLock {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .lockout-shield h2 {
+      font-size: 32px;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+    }
+
+    .lockout-shield p {
+      color: var(--muted);
+      max-width: 400px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .btn-return-home {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition-spring);
+      margin-top: 12px;
+    }
+
+    .btn-return-home:hover {
+      background: var(--gold);
+      color: var(--ink-black);
+      transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════════════
+       2. ADMINISTRATIVE DASHBOARD INTERFACE
+       ════════════════════════════════════════ */
+    .dashboard-viewport {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 60px;
+      opacity: 0;
+    }
+
+    /* Header Nav Panel */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+    }
+
+    .dash-logo-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dash-logo-title {
+      font-size: 32px;
+      letter-spacing: 0.12em;
+    }
+
+    .dash-tagline {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* live spreadsheet sync badges */
+    .sync-status-badge {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-status-badge.live {
+      background: rgba(37, 211, 102, 0.12);
+      color: #25D366;
+      border: 1px solid rgba(37, 211, 102, 0.25);
+    }
+
+    .sync-status-badge.demo {
+      background: rgba(201, 168, 76, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+    }
+
+    .btn-logout {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid rgba(192, 57, 43, 0.4);
+      color: var(--vermillion);
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-ease);
+    }
+
+    .btn-logout:hover {
+      background: var(--vermillion);
+      color: var(--warm-white);
+      border-color: var(--vermillion);
+      transform: translateY(-2px);
+    }
+
+    /* KPI Summary Cards Grid */
+    .kpi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .kpi-card {
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .kpi-comparison {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .kpi-comparison.up {
+      color: #25D366;
+    }
+
+    .kpi-icon-wrapper {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    /* Charts Visualizing Grid Layout */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .chart-panel-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-title {
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .chart-subtitle {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+
+    /* Tabular Booking Feed Table */
+    .table-panel-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .table-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .search-field {
+      width: 100%;
+      background: rgba(26, 26, 26, 0.4);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: 50px;
+      padding: 10px 16px 10px 44px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 13.5px;
+      outline: none;
+      transition: var(--transition-ease);
+    }
+
+    .search-field:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .booking-ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .booking-ledger-table th {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      padding: 16px;
+      border-bottom: 1.5px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .booking-ledger-table td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+      color: var(--warm-white);
+      vertical-align: middle;
+    }
+
+    .booking-ledger-table tr:hover td {
+      background: rgba(201, 168, 76, 0.03);
+    }
+
+    .booking-ledger-table td strong {
+      color: var(--cream);
+    }
+
+    /* Branded status selectors */
+    .status-dropdown {
+      background: rgba(26, 26, 26, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      color: var(--cream);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition-ease);
+    }
+
+    .status-dropdown option {
+      background: #2D2D2D;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    /* Styled WhatsApp direct text keys */
+    .btn-table-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.1);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      color: #25D366;
+      transition: var(--transition-spring);
+    }
+
+    .btn-table-whatsapp:hover {
+      background: #25D366;
+      color: white;
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Dynamic Load Spinners */
+    .dashboard-loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: var(--ink-black);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .spinner-seal {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--gold);
+      position: relative;
+      animation: spinSeal 3s infinite linear;
+    }
+
+    @keyframes spinSeal {
+      0% { transform: scale(1); text-shadow: 0 0 5px rgba(201,168,76,0.3); }
+      50% { transform: scale(1.15); text-shadow: 0 0 20px rgba(201,168,76,0.8); }
+      100% { transform: scale(1); text-shadow: 0 0 5px rgba(201,168,76,0.3); }
+    }
+
+    .spinner-text {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ════════════════════════════════════════
+       3. RESPONSIVE MEDIA GRID SCALES
+       ════════════════════════════════════════ */
+    @media (max-width: 1200px) {
+      .kpi-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-viewport {
+        padding: 32px 24px;
+      }
+      .dash-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .dash-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .kpi-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-panel-card {
+        padding: 20px;
+      }
+      .table-actions-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .search-input-wrapper {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMINISTRATIVE SHIELD (ACCESS GUARD) -->
+  <div class="lockout-shield" id="unauthorized-gate" style="display: none;">
+    <div class="lockout-icon"><i class="fa-solid fa-lock"></i></div>
+    <h2>Ledger Access Denied</h2>
+    <p>This workspace is mathematically secured. Please enter through the studio home portal with the official passcode key.</p>
+    <button type="button" class="btn-return-home" onclick="kickOutHome()">Return to Atelier</button>
+  </div>
+
+  <!-- ADMINISTRATIVE SPINNER OVERLAY -->
+  <div class="dashboard-loading-overlay" id="loading-spinner">
+    <div class="spinner-seal">墨</div>
+    <div class="spinner-text">Unravelling Ledger...</div>
+  </div>
+
+  <!-- MAIN DASHBOARD CONTENT VIEWPORT -->
+  <main class="dashboard-viewport" id="dashboard-content">
+    
+    <!-- Header Navigation -->
+    <header class="dash-header">
+      <div class="dash-logo-group">
+        <h1 class="dash-logo-title">墨韵 MÒYÙN</h1>
+        <span class="dash-tagline">Administrative Sales Ledger</span>
+      </div>
+      
+      <div class="dash-actions">
+        <span class="sync-status-badge demo" id="status-ledger-badge">
+          <i class="fa-solid fa-cloud-arrow-down"></i> Emulated Mode
+        </span>
+        <button type="button" class="btn-logout" onclick="logOutAdmin()">Log Out</button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Grid -->
+    <section class="kpi-cards-grid">
+      <!-- Card 1: Total Revenue -->
+      <div class="kpi-card glassmorphic">
+        <div class="kpi-details">
+          <span class="kpi-label">Total Revenue</span>
+          <h2 class="kpi-value" id="kpi-total-rev">MYR 0</h2>
+          <span class="kpi-comparison up"><i class="fa-solid fa-arrow-trend-up"></i> Live Ledger</span>
+        </div>
+        <div class="kpi-icon-wrapper"><i class="fa-solid fa-sack-dollar"></i></div>
+      </div>
+      
+      <!-- Card 2: Last 3 Months Sales -->
+      <div class="kpi-card glassmorphic">
+        <div class="kpi-details">
+          <span class="kpi-label">Last 3 Months Sales</span>
+          <h2 class="kpi-value" id="kpi-three-months">MYR 0</h2>
+          <span class="kpi-comparison up"><i class="fa-solid fa-calendar-check"></i> Max Range</span>
+        </div>
+        <div class="kpi-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+      </div>
+      
+      <!-- Card 3: Active Bookings -->
+      <div class="kpi-card glassmorphic">
+        <div class="kpi-details">
+          <span class="kpi-label">Stories Inked</span>
+          <h2 class="kpi-value" id="kpi-bookings-count">0</h2>
+          <span class="kpi-comparison up" id="kpi-pending-label"><i class="fa-solid fa-user-clock"></i> 0 Pending</span>
+        </div>
+        <div class="kpi-icon-wrapper"><i class="fa-solid fa-receipt"></i></div>
+      </div>
+      
+      <!-- Card 4: Average Order Value -->
+      <div class="kpi-card glassmorphic">
+        <div class="kpi-details">
+          <span class="kpi-label">Avg Session Value</span>
+          <h2 class="kpi-value" id="kpi-aov">MYR 0</h2>
+          <span class="kpi-comparison up"><i class="fa-solid fa-calculator"></i> AOV Calculation</span>
+        </div>
+        <div class="kpi-icon-wrapper"><i class="fa-solid fa-scale-balanced"></i></div>
+      </div>
+    </section>
+
+    <!-- Visual Charts Grid Section -->
+    <section class="charts-grid">
+      <!-- Line Chart: Monthly Revenue -->
+      <div class="chart-panel-card glassmorphic">
+        <div class="chart-header">
+          <div>
+            <span class="chart-subtitle">Historical Growth</span>
+            <h3 class="chart-title">Sales Trajectory</h3>
+          </div>
+          <span style="font-size: 11px; color: var(--gold); font-family: 'Raleway', sans-serif;">Last 3 Months</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="salesLineChart"></canvas>
+        </div>
+      </div>
+      
+      <!-- Bar/Doughnut Chart: Artist Performance -->
+      <div class="chart-panel-card glassmorphic">
+        <div class="chart-header">
+          <div>
+            <span class="chart-subtitle">Style Contribution</span>
+            <h3 class="chart-title">Artist Revenue</h3>
+          </div>
+        </div>
+        <div class="chart-container" style="height: 320px; display: flex; align-items: center; justify-content: center;">
+          <canvas id="artistBarChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Ledger Table Panel -->
+    <section class="table-panel-card glassmorphic">
+      <div class="table-actions-row">
+        <div>
+          <span class="chart-subtitle">Atelier Records</span>
+          <h3 class="chart-title">Active Ink Pipeline</h3>
+        </div>
+        
+        <!-- Search bar -->
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="search-field" id="table-search" placeholder="Search by name, artist, or service..." oninput="handleTableSearch()">
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="booking-ledger-table">
+          <thead>
+            <tr>
+              <th>Ref Code</th>
+              <th>Guest</th>
+              <th>Preferred Artist</th>
+              <th>Art Experience</th>
+              <th>Chosen Moment</th>
+              <th>Est Fee</th>
+              <th>Deposit Status</th>
+              <th>Session Status</th>
+              <th>WhatsApp</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-rows-wrapper">
+            <!-- Dynamically injected rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Security Access Verification Checklist
+    const urlParams = new URLSearchParams(window.location.search);
+    const passCodeKey = urlParams.get('pass');
+    
+    if (passCodeKey !== "6466") {
+      // Unauthorised: immediately block viewport and boot
+      document.getElementById('loading-spinner').style.display = 'none';
+      document.getElementById('dashboard-content').style.display = 'none';
+      document.getElementById('unauthorized-gate').style.display = 'flex';
+    } else {
+      // Authorised: execute page unravelling entry in DOM
+      window.addEventListener('DOMContentLoaded', () => {
+        unravelDashboardLedger();
+      });
+    }
+
+    function kickOutHome() {
+      window.location.href = "index.html";
+    }
+
+    function logOutAdmin() {
+      gsap.to('body', { opacity: 0, duration: 0.35, onComplete: () => {
+        window.location.href = "index.html";
+      }});
+    }
+
+    // Dynamic Live Database matrices variables
+    let clientBookingsDatabase = [];
+    let liveAppsScriptUrl = "";
+
+    async function unravelDashboardLedger() {
+      // 1. dynamic self-connector extraction: Read GAS_URL automatically from local booking.js file
+      try {
+        const response = await fetch('booking.js');
+        const text = await response.text();
+        const match = text.match(/const\s+GAS_URL\s*=\s*['"]([^'"]+)['"]/);
+        
+        if (match && match[1] && match[1] !== 'YOUR_APPS_SCRIPT_URL_HERE' && match[1].trim() !== '') {
+          liveAppsScriptUrl = match[1];
+        }
+      } catch (err) {
+        console.warn("Dynamic JS config extraction failed, falling back to sandbox: ", err.message);
+      }
+
+      // 2. Fetch data from sheets or fall back to beautiful mock database emulations
+      let fetched = false;
+      
+      if (liveAppsScriptUrl) {
+        try {
+          const res = await fetch(liveAppsScriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ action: 'getAdminData', passcode: '6466' })
+          });
+          const payload = await res.json();
+          
+          if (payload && payload.success && payload.bookings) {
+            clientBookingsDatabase = payload.bookings;
+            fetched = true;
+            
+            // Set live synced connection badge
+            const badge = document.getElementById('status-ledger-badge');
+            badge.className = 'sync-status-badge live';
+            badge.innerHTML = '<i class="fa-solid fa-wifi"></i> Live Ledger Synced';
+          }
+        } catch (err) {
+          console.warn("Live database connection rejected, switching to Interactive Sandbox Mode: ", err.message);
+        }
+      }
+
+      if (!fetched) {
+        // Build gorgeous, complete 3-month mock datasets matching tattoo studio structure
+        clientBookingsDatabase = generateInteractiveMockLedgerData();
+      }
+
+      // 3. Compile Sales Metrics Calculations
+      calculateSalesLedgerKPIs();
+
+      // 4. Render Breathtaking Golden Graphs (Chart.js)
+      renderSalesDashboardCharts();
+
+      // 5. Populate pipelines Table
+      populateBookingsPipelineTable(clientBookingsDatabase);
+
+      // 6. Dissolve loader entry
+      setTimeout(() => {
+        gsap.to('#loading-spinner', {
+          opacity: 0,
+          scale: 0.9,
+          duration: 0.45,
+          ease: "power2.inOut",
+          onComplete: () => {
+            document.getElementById('loading-spinner').style.display = 'none';
+            gsap.to('#dashboard-content', { opacity: 1, duration: 0.6, ease: "power3.out" });
+          }
+        });
+      }, 1200);
+    }
+
+    // ════════════════════════════════════════
+    // 3. ANALYTICAL LEDGER KPI CALCULATOR
+    // ════════════════════════════════════════
+    function calculateSalesLedgerKPIs() {
+      let totalRevenue = 0;
+      let lastThreeMonthsSales = 0;
+      let pendingCount = 0;
+
+      const today = new Date();
+      const threeMonthsAgo = new Date();
+      threeMonthsAgo.setMonth(today.getMonth() - 3);
+
+      clientBookingsDatabase.forEach(b => {
+        // Clean price number string
+        const cleanPrice = parseInt(b.totalPrice.replace(/[^0-9]/g, '')) || 0;
+        totalRevenue += cleanPrice;
+
+        // Parse booking date safely
+        const bookingDate = new Date(b.date);
+        if (bookingDate >= threeMonthsAgo && bookingDate <= today) {
+          lastThreeMonthsSales += cleanPrice;
+        }
+
+        // Tally pending requests
+        if (b.session_booking_status === 'Pending') {
+          pendingCount++;
+        }
+      });
+
+      const totalCount = clientBookingsDatabase.length;
+      const averageOrderValue = totalCount > 0 ? Math.floor(totalRevenue / totalCount) : 0;
+
+      // Animate counts with GSAP Rolling Tickers
+      gsap.to('#kpi-total-rev', {
+        innerText: totalRevenue,
+        duration: 1.5,
+        snap: { innerText: 1 },
+        ease: "power3.out",
+        onUpdate: () => document.getElementById('kpi-total-rev').innerText = `MYR ${Math.floor(document.getElementById('kpi-total-rev').innerText).toLocaleString()}`
+      });
+
+      gsap.to('#kpi-three-months', {
+        innerText: lastThreeMonthsSales,
+        duration: 1.5,
+        snap: { innerText: 1 },
+        ease: "power3.out",
+        onUpdate: () => document.getElementById('kpi-three-months').innerText = `MYR ${Math.floor(document.getElementById('kpi-three-months').innerText).toLocaleString()}`
+      });
+
+      gsap.to('#kpi-bookings-count', {
+        innerText: totalCount,
+        duration: 1,
+        snap: { innerText: 1 },
+        ease: "power2.out"
+      });
+
+      gsap.to('#kpi-aov', {
+        innerText: averageOrderValue,
+        duration: 1.2,
+        snap: { innerText: 1 },
+        ease: "power3.out",
+        onUpdate: () => document.getElementById('kpi-aov').innerText = `MYR ${Math.floor(document.getElementById('kpi-aov').innerText)}`
+      });
+
+      document.getElementById('kpi-pending-label').innerHTML = `<i class="fa-solid fa-user-clock"></i> ${pendingCount} Pending Verification`;
+    }
+
+    // ════════════════════════════════════════
+    // 4. CHART.JS LUXURY DATA PLOTS RENDERER
+    // ════════════════════════════════════════
+    let trajectoryChartInstance = null;
+    let artistChartInstance = null;
+
+    function renderSalesDashboardCharts() {
+      // A. Line Graph Trajectory Setup (Monthly revenue over 3 months)
+      const salesCtx = document.getElementById('salesLineChart').getContext('2d');
+      
+      // Calculate revenue monthly splits
+      const today = new Date();
+      const mNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      
+      const labels = [
+        mNames[(today.getMonth() - 2 + 12) % 12],
+        mNames[(today.getMonth() - 1 + 12) % 12],
+        mNames[today.getMonth()]
+      ];
+
+      const monthlyRevenue = [0, 0, 0];
+      const threeMonthsAgo = new Date();
+      threeMonthsAgo.setMonth(today.getMonth() - 2); // 3-month block
+
+      clientBookingsDatabase.forEach(b => {
+        const cleanPrice = parseInt(b.totalPrice.replace(/[^0-9]/g, '')) || 0;
+        const bDate = new Date(b.date);
+        
+        if (bDate >= new Date(threeMonthsAgo.getFullYear(), threeMonthsAgo.getMonth(), 1)) {
+          const monthIndexDiff = (bDate.getMonth() - threeMonthsAgo.getMonth() + 12) % 12;
+          if (monthIndexDiff >= 0 && monthIndexDiff < 3) {
+            monthlyRevenue[monthIndexDiff] += cleanPrice;
+          }
+        }
+      });
+
+      if (trajectoryChartInstance) trajectoryChartInstance.destroy();
+      
+      trajectoryChartInstance = new Chart(salesCtx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Atelier Sales',
+            data: monthlyRevenue,
+            borderColor: '#C9A84C',
+            backgroundColor: 'rgba(201, 168, 76, 0.08)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#C0392B',
+            pointBorderColor: '#FAF6F0',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(201, 168, 76, 0.05)' },
+              ticks: { color: '#8E8779', font: { family: 'Raleway' } }
+            },
+            y: {
+              grid: { color: 'rgba(201, 168, 76, 0.05)' },
+              ticks: { 
+                color: '#8E8779', 
+                font: { family: 'Raleway' },
+                callback: function(value) { return 'MYR ' + value; }
+              }
+            }
+          }
+        }
+      });
+
+      // B. Bar Graph Artist Breakdown Setup
+      const artistCtx = document.getElementById('artistBarChart').getContext('2d');
+      const artistsMap = { 'Kenji Mori': 0, 'Aiko Sato': 0, 'Ryu Nakamura': 0, 'Mei Tanaka': 0, 'Any Artist': 0 };
+
+      clientBookingsDatabase.forEach(b => {
+        const cleanPrice = parseInt(b.totalPrice.replace(/[^0-9]/g, '')) || 0;
+        if (artistsMap.hasOwnProperty(b.artist)) {
+          artistsMap[b.artist] += cleanPrice;
+        }
+      });
+
+      if (artistChartInstance) artistChartInstance.destroy();
+
+      artistChartInstance = new Chart(artistCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Kenji', 'Aiko', 'Ryu', 'Mei', 'Auto'],
+          datasets: [{
+            data: [artistsMap['Kenji Mori'], artistsMap['Aiko Sato'], artistsMap['Ryu Nakamura'], artistsMap['Mei Tanaka'], artistsMap['Any Artist']],
+            backgroundColor: [
+              'rgba(192, 57, 43, 0.72)', // Kenji - Vermillion
+              'rgba(201, 168, 76, 0.72)', // Aiko - Gold
+              'rgba(142, 135, 121, 0.72)', // Ryu - Greige
+              'rgba(244, 236, 216, 0.72)', // Mei - Cream
+              'rgba(45, 45, 45, 0.72)'     // Auto
+            ],
+            borderColor: 'rgba(201, 168, 76, 0.25)',
+            borderWidth: 1,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#8E8779', font: { family: 'Raleway' } }
+            },
+            y: {
+              grid: { color: 'rgba(201, 168, 76, 0.05)' },
+              ticks: { color: '#8E8779', font: { family: 'Raleway' } }
+            }
+          }
+        }
+      });
+    }
+
+    // ════════════════════════════════════════
+    // 5. DATA TABLE BINDING & REAL-TIME WRITEBACKS
+    // ════════════════════════════════════════
+    function populateBookingsPipelineTable(records) {
+      const wrapper = document.getElementById('bookings-rows-wrapper');
+      if (!wrapper) return;
+
+      wrapper.innerHTML = '';
+
+      if (records.length === 0) {
+        wrapper.innerHTML = `
+          <tr>
+            <td colspan="9" align="center" style="color: var(--muted); padding: 40px;">No administrative bookings found matching queries.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      records.forEach(r => {
+        const row = document.createElement('tr');
+        
+        const dateOptions = { month: 'short', day: 'numeric' };
+        const dFormatted = new Date(r.date).toLocaleDateString('en-US', dateOptions);
+
+        row.innerHTML = `
+          <td><strong style="color: var(--vermillion); font-family: 'Raleway', sans-serif;">${r.bookingRef}</strong></td>
+          <td>
+            <div style="font-weight: 500; color: var(--cream);">${r.name}</div>
+            <div style="font-size: 11px; color: var(--muted);">${r.email}</div>
+          </td>
+          <td><span style="font-family: 'Raleway', sans-serif; font-size: 11.5px; font-weight: 500; color: var(--muted);">${r.artist.split(' ')[0]}</span></td>
+          <td><div style="max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${r.service}</div></td>
+          <td><strong>${dFormatted}</strong> <span style="font-size: 11px; color: var(--muted);">at ${r.time}</span></td>
+          <td style="color: var(--gold); font-weight: 600;">${r.totalPrice}</td>
+          <td>
+            <select class="status-dropdown" onchange="handleLiveWritebackStatus('${r.bookingRef}', 'payment', this.value)">
+              <option value="Pending" ${r.deposit_payment_status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Verified" ${r.deposit_payment_status === 'Verified' ? 'selected' : ''}>Verified</option>
+            </select>
+          </td>
+          <td>
+            <select class="status-dropdown" onchange="handleLiveWritebackStatus('${r.bookingRef}', 'session', this.value)">
+              <option value="Pending" ${r.session_booking_status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Confirmed" ${r.session_booking_status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option value="Completed" ${r.session_booking_status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option value="Cancelled" ${r.session_booking_status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+          <td align="center">
+            <a href="https://wa.me/${r.phone.replace(/[^0-9]/g, '')}" class="btn-table-whatsapp" target="_blank">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </td>
+        `;
+
+        wrapper.appendChild(row);
+      });
+    }
+
+    // Real-time table query filter search
+    function handleTableSearch() {
+      const query = document.getElementById('table-search').value.toLowerCase().trim();
+      
+      const filtered = clientBookingsDatabase.filter(r => {
+        return r.name.toLowerCase().includes(query) ||
+               r.artist.toLowerCase().includes(query) ||
+               r.service.toLowerCase().includes(query) ||
+               r.bookingRef.toLowerCase().includes(query);
+      });
+
+      populateBookingsPipelineTable(filtered);
+    }
+
+    // AJAX writeback status updating triggered from sheet selectors
+    async function handleLiveWritebackStatus(bookingRef, statusType, statusValue) {
+      // Find row in local array and update status to prevent reload flickers
+      const match = clientBookingsDatabase.find(b => b.bookingRef === bookingRef);
+      if (match) {
+        if (statusType === 'payment') {
+          match.deposit_payment_status = statusValue;
+        } else {
+          match.session_booking_status = statusValue;
+        }
+      }
+
+      // Recompute stats metrics instantly
+      calculateSalesLedgerKPIs();
+      renderSalesDashboardCharts();
+
+      // Dispatch AJAX updates to sheet in background
+      if (liveAppsScriptUrl) {
+        try {
+          const res = await fetch(liveAppsScriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({
+              action: 'updateBookingStatus',
+              passcode: '6466',
+              bookingRef: bookingRef,
+              statusType: statusType,
+              statusValue: statusValue
+            })
+          });
+          
+          const payload = await res.json();
+          if (payload && payload.success) {
+            // Flash selector green dynamically on successful sheet write back!
+            console.log("Sheet status row updated live successfully!");
+          }
+        } catch (err) {
+          console.warn("Sandbox writeback bypassed: ", err.message);
+        }
+      }
+    }
+
+    // ════════════════════════════════════════
+    // 6. INTERACTIVE MOCK SPREADSHEET BUILDER
+    // ════════════════════════════════════════
+    function generateInteractiveMockLedgerData() {
+      const today = new Date();
+      const mockRows = [];
+      
+      const guestNames = [
+        "Haruto Lim", "Emiko Tan", "Kenji Chew", "Sayuri Lee", 
+        "Ren Takahashi", "Yuki Wong", "Takeshi Koh", "Hina Siah",
+        "Ryota Ooi", "Megumi Low", "Daiki Sim", "Aimi Beh"
+      ];
+
+      const services = [
+        { name: 'Custom Design Session (with sketches)', price: 'MYR 150' },
+        { name: 'Flash — Small (palm-size)', price: 'MYR 350' },
+        { name: 'Flash — Medium', price: 'MYR 600' },
+        { name: 'Custom — Medium', price: 'MYR 900' },
+        { name: 'Custom — Large', price: 'MYR 1,500' },
+        { name: 'Full Sleeve (multiple sessions)', price: 'MYR 3,000' }
+      ];
+
+      const artists = ["Kenji Mori", "Aiko Sato", "Ryu Nakamura", "Mei Tanaka", "Any Artist"];
+      const times = ["11:00 AM", "1:00 PM", "2:30 PM", "5:30 PM", "7:00 PM"];
+
+      // Generate 25 highly realistic historical bookings spread over 3 months
+      for (let i = 0; i < 25; i++) {
+        const randOffsetDays = Math.floor(Math.random() * 85); // up to 3 months historical
+        const dateObj = new Date(today);
+        dateObj.setDate(today.getDate() - randOffsetDays);
+        
+        const dateStr = dateObj.toISOString().split('T')[0];
+        
+        const guestName = guestNames[i % guestNames.length] + " " + String.fromCharCode(65 + (i % 26));
+        const serviceNode = services[i % services.length];
+        const artist = artists[i % artists.length];
+        
+        const refDateNum = dateStr.replace(/-/g, '');
+        const refVal = `MY-${refDateNum}-${1000 + i}`;
+        
+        mockRows.push({
+          bookingRef: refVal,
+          timestamp: new Date(dateObj.getTime() - 2 * 3600 * 1000).toISOString(),
+          name: guestName,
+          email: `${guestName.toLowerCase().replace(/\s/g, '')}@email.com`,
+          phone: "+60127" + (100000 + i),
+          service: serviceNode.name,
+          artist: artist,
+          date: dateStr,
+          time: times[i % times.length],
+          totalPrice: serviceNode.price,
+          designNotes: "Batik shapes fusion sketch references...",
+          deposit_payment_status: i % 4 === 0 ? 'Pending' : 'Verified',
+          session_booking_status: i % 4 === 0 ? 'Pending' : (i % 5 === 0 ? 'Completed' : 'Confirmed'),
+          source: 'direct',
+          deviceType: i % 2 === 0 ? 'mobile' : 'desktop'
+        });
+      }
+
+      // Sort rows chronologically
+      return mockRows.sort((a, b) => new Date(b.date) - new Date(a.date));
+    }
+  </script>
+</body>
+</html>

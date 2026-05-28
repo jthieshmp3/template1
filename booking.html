@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mòyùn — Secure Your Ink Ritual</title>
+  
+  <!-- Premium Google Typography Fonts Loader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Serif+JP:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for clean UI elements -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Core Booking Stylesheet -->
+  <link rel="stylesheet" href="booking.css">
+  
+  <!-- Three.js (r128) for high-performance falling sakura petals -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- GSAP Core & Animations Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       WIZARD NAVIGATION HEADER
+       ════════════════════════════════════════ -->
+  <header class="booking-header">
+    <div class="header-logo-group">
+      <a href="index.html" class="btn-back-home"><i class="fa-solid fa-chevron-left"></i></a>
+      <span class="logo-emblem">墨韵</span>
+      <span class="logo-text">Mòyùn</span>
+    </div>
+    
+    <!-- Dynamic Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-fill" id="wizard-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       MAIN SCROLLABLE STEP WIZARD CONTAINER
+       ════════════════════════════════════════ -->
+  <main class="booking-wizard-viewport">
+    
+    <!-- STEP 1: SELECT YOUR SERVICE -->
+    <section class="step active" data-step="1" id="step-1">
+      <div class="step-header">
+        <h2 class="step-blend-title">SELECT SERVICE</h2>
+        <p class="step-subtitle">Choose your desired ink ritual from our artisan menu.</p>
+      </div>
+      
+      <!-- Category Filters -->
+      <div class="category-tabs">
+        <button type="button" class="tab-btn active" onclick="filterServices('all')">All</button>
+        <button type="button" class="tab-btn" onclick="filterServices('consultation')">Consultation</button>
+        <button type="button" class="tab-btn" onclick="filterServices('flash')">Flash</button>
+        <button type="button" class="tab-btn" onclick="filterServices('custom')">Custom</button>
+        <button type="button" class="tab-btn" onclick="filterServices('restoration')">Restoration</button>
+      </div>
+      
+      <!-- Services Cards Stack -->
+      <div class="services-list-grid" id="services-cards-wrapper">
+        <!-- Dyn injected by booking.js -->
+      </div>
+    </section>
+
+    <!-- STEP 2: CHOOSE YOUR ARTIST -->
+    <section class="step" data-step="2" id="step-2" style="display: none;">
+      <div class="step-header">
+        <h2 class="step-blend-title">CHOOSE ARTIST</h2>
+        <p class="step-subtitle">Select the master whose style speaks to your skin's story.</p>
+      </div>
+      
+      <!-- Artists Grid -->
+      <div class="artists-selection-grid">
+        
+        <!-- Any Artist / Dashed card -->
+        <div class="artist-selection-card any-artist active" onclick="selectArtist('Any Artist', this)">
+          <div class="artist-avatar-wrapper">
+            <div class="artist-avatar-dashed"><i class="fa-solid fa-shuffle"></i></div>
+            <div class="ink-stamp-seal"><i class="fa-solid fa-stamp"></i></div>
+          </div>
+          <div class="artist-selection-info">
+            <h3>Any Artist</h3>
+            <span class="speciality-pill">Auto-Assign Next Available</span>
+          </div>
+        </div>
+        
+        <!-- Artist 1 -->
+        <div class="artist-selection-card" onclick="selectArtist('Kenji Mori', this)">
+          <div class="artist-avatar-wrapper">
+            <div class="artist-avatar" style="background-image: url('artist_kenji.png');"></div>
+            <div class="ink-stamp-seal"><i class="fa-solid fa-stamp"></i></div>
+          </div>
+          <div class="artist-selection-info">
+            <h3>Kenji Mori</h3>
+            <span class="speciality-pill traditional">Classic Irezumi</span>
+            <button type="button" class="btn-view-profile" onclick="openProfileDrawer(event, 'kenji')">Profile Details</button>
+          </div>
+        </div>
+        
+        <!-- Artist 2 -->
+        <div class="artist-selection-card" onclick="selectArtist('Aiko Sato', this)">
+          <div class="artist-avatar-wrapper">
+            <div class="artist-avatar" style="background-image: url('artist_aiko.png');"></div>
+            <div class="ink-stamp-seal"><i class="fa-solid fa-stamp"></i></div>
+          </div>
+          <div class="artist-selection-info">
+            <h3>Aiko Sato</h3>
+            <span class="speciality-pill fineline">Fine Line Botanicals</span>
+            <button type="button" class="btn-view-profile" onclick="openProfileDrawer(event, 'aiko')">Profile Details</button>
+          </div>
+        </div>
+        
+        <!-- Artist 3 -->
+        <div class="artist-selection-card" onclick="selectArtist('Ryu Nakamura', this)">
+          <div class="artist-avatar-wrapper">
+            <div class="artist-avatar" style="background-image: url('artist_ryu.png');"></div>
+            <div class="ink-stamp-seal"><i class="fa-solid fa-stamp"></i></div>
+          </div>
+          <div class="artist-selection-info">
+            <h3>Ryu Nakamura</h3>
+            <span class="speciality-pill storyteller">Sleeve Narratives</span>
+            <button type="button" class="btn-view-profile" onclick="openProfileDrawer(event, 'ryu')">Profile Details</button>
+          </div>
+        </div>
+        
+        <!-- Artist 4 -->
+        <div class="artist-selection-card" onclick="selectArtist('Mei Tanaka', this)">
+          <div class="artist-avatar-wrapper">
+            <div class="artist-avatar" style="background-image: url('artist_mei.png');"></div>
+            <div class="ink-stamp-seal"><i class="fa-solid fa-stamp"></i></div>
+          </div>
+          <div class="artist-selection-info">
+            <h3>Mei Tanaka</h3>
+            <span class="speciality-pill fusion">Cultural Fusion</span>
+            <button type="button" class="btn-view-profile" onclick="openProfileDrawer(event, 'mei')">Profile Details</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- STEP 3: PICK YOUR MOMENT -->
+    <section class="step" data-step="3" id="step-3" style="display: none;">
+      <div class="step-header">
+        <h2 class="step-blend-title">PICK MOMENT</h2>
+        <p class="step-subtitle">Choose the date and hour to begin the application ritual.</p>
+      </div>
+      
+      <!-- Calendar Container -->
+      <div class="calendar-wrapper glassmorphic">
+        <div class="calendar-header-bar">
+          <button type="button" class="btn-cal-arrow" onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+          <h3 id="calendar-month-label">May 2026</h3>
+          <button type="button" class="btn-cal-arrow" onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        
+        <!-- Days Grid -->
+        <div class="calendar-days-grid" id="calendar-grid-cells">
+          <!-- Calendar cells dyn generated -->
+        </div>
+      </div>
+      
+      <!-- Time slots grid -->
+      <div class="time-slots-container" id="time-slots-wrapper" style="display: none;">
+        <span class="t-label">Available Hours</span>
+        <div class="slots-grid" id="slots-pills-wrapper">
+          <!-- Dyn loaded slots -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: REVIEW & CONFIRM -->
+    <section class="step" data-step="4" id="step-4" style="display: none;">
+      <div class="step-header">
+        <h2 class="step-blend-title">REVIEW ritual</h2>
+        <p class="step-subtitle">Review your session details and seal the booking.</p>
+      </div>
+      
+      <!-- Summary details card -->
+      <div class="booking-receipt-card">
+        <h3>墨韵 Receipt Summary</h3>
+        <span class="receipt-divider"></span>
+        <table width="100%">
+          <tr>
+            <td>Service</td>
+            <td align="right" id="summary-service-label" style="font-weight: bold; color: var(--ink-black);">Tasting Flight</td>
+          </tr>
+          <tr>
+            <td>Artist</td>
+            <td align="right" id="summary-artist-label" style="font-weight: bold;">Any Artist</td>
+          </tr>
+          <tr>
+            <td>Date & Hour</td>
+            <td align="right" id="summary-moment-label" style="font-weight: bold; color: var(--vermillion);">Not Selected</td>
+          </tr>
+          <tr style="border-top: 1.5px dashed var(--muted);">
+            <td style="font-weight: bold; padding-top: 16px;">Total Fee</td>
+            <td align="right" id="summary-price-label" style="font-size: 20px; font-weight: bold; color: var(--gold); padding-top: 16px;">MYR 0</td>
+          </tr>
+        </table>
+      </div>
+      
+      <!-- Confirmation Details Form -->
+      <form id="details-confirm-form" onsubmit="handleFinalBookingConfirm(event)" style="margin-top: 32px; display: flex; flex-direction: column; gap: 20px;">
+        <div class="input-block">
+          <label for="input-name">Guest Full Name *</label>
+          <input type="text" id="input-name" required placeholder="e.g. Haruto Lim">
+        </div>
+        
+        <div class="input-block">
+          <label for="input-email">Email Address *</label>
+          <input type="email" id="input-email" required placeholder="e.g. haruto@email.com">
+        </div>
+        
+        <div class="input-block">
+          <label for="input-phone">Phone Number (WhatsApp) *</label>
+          <input type="tel" id="input-phone" required placeholder="e.g. +60121836240">
+        </div>
+        
+        <div class="input-block">
+          <label for="input-notes">Sketches / References Notes</label>
+          <textarea id="input-notes" placeholder="Describe your placement, size, or any traditional Japanese or batik cultural references..."></textarea>
+        </div>
+        
+        <!-- Secure notice block -->
+        <div class="secure-notice-card">
+          <p><i class="fa-solid fa-circle-exclamation"></i> A 50% deposit is required to secure your session. Our team will contact you within 24 hours via WhatsApp to verify sketches and arrange payment.</p>
+        </div>
+        
+        <button type="submit" class="btn-confirm-booking" id="confirm-submit-btn">
+          Seal My Session 墨
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════
+       STICKY BOTTOM STEPS CONTROLLERS BAR
+       ════════════════════════════════════════ -->
+  <footer class="sticky-booking-bar">
+    <div class="bar-summary-group">
+      <span class="bar-tag" id="bar-summary-tag">Service</span>
+      <h4 id="bar-price-label">MYR 0</h4>
+    </div>
+    
+    <div class="bar-actions">
+      <button type="button" class="btn-bar-nav back" id="btn-wizard-back" style="display: none;" onclick="navigateWizardSteps(-1)">Back</button>
+      <button type="button" class="btn-bar-nav continue" id="btn-wizard-continue" onclick="navigateWizardSteps(1)">Continue</button>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       ARTIST BIO BOTTOM PROFILE DRAWER
+       ════════════════════════════════════════ -->
+  <div class="artist-drawer-overlay" id="artist-drawer-overlay" onclick="closeProfileDrawer()">
+    <div class="artist-profile-drawer" onclick="event.stopPropagation()">
+      <button type="button" class="btn-drawer-close" onclick="closeProfileDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="drawer-layout">
+        <div class="drawer-photo" id="drawer-artist-photo"></div>
+        <div class="drawer-details">
+          <span class="t-label" id="drawer-artist-speciality">Irezumi Specialist</span>
+          <h2 id="drawer-artist-name">Artist Name</h2>
+          <p class="drawer-style-desc" id="drawer-artist-desc">Detailed style description goes here...</p>
+          
+          <div class="drawer-metadata">
+            <div>
+              <strong>Experience</strong>
+              <span id="drawer-artist-exp">12 Years Mastery</span>
+            </div>
+            <div>
+              <strong>Signature</strong>
+              <span id="drawer-artist-sig">Every piece tells a story.</span>
+            </div>
+          </div>
+          
+          <button type="button" class="btn-primary" onclick="closeProfileDrawer()">Select Artist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       THEATRICAL FINALE COMPLETION SEQUENCE OVERLAYS
+       ════════════════════════════════════════ -->
+  <!-- 1. Expanding Ink Splash Canvas -->
+  <canvas id="ink-splash-canvas" style="display: none;"></canvas>
+  
+  <!-- 2. Falling Sakura Petals WebGL Canvas -->
+  <canvas id="sakura-fall-canvas" style="display: none;"></canvas>
+
+  <!-- 3. Final Success Card Overlay -->
+  <div class="success-overlay" id="success-gate-overlay" style="display: none;">
+    <div class="success-seal-card">
+      <span class="success-emblem">墨</span>
+      <h2>Your Session is Sealed.</h2>
+      
+      <p class="success-ref-code">Ref: <strong id="success-ref-ticker">00000000</strong></p>
+      
+      <div class="success-summary-panel">
+        <table width="100%">
+          <tr>
+            <td>Service</td>
+            <td align="right" id="success-summary-service">Custom Design</td>
+          </tr>
+          <tr>
+            <td>Artist</td>
+            <td align="right" id="success-summary-artist">Any Artist</td>
+          </tr>
+          <tr>
+            <td>Moment</td>
+            <td align="right" id="success-summary-moment">May 28 at 2:30 PM</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; color: var(--gold);">Final Price</td>
+            <td align="right" id="success-summary-price" style="font-weight: bold; color: var(--gold);">MYR 0</td>
+          </tr>
+        </table>
+      </div>
+      
+      <p class="success-instructions">We have dispatched your sketch guidelines and booking invoice to your email. We will contact you within 24 hours via WhatsApp to finalize the carbon deposit transfer.</p>
+      
+      <div class="success-actions-row">
+        <a href="https://wa.me/601121836240" target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+        <a href="index.html" class="btn-return-link">Return to Atelier</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Floating Contact Button -->
+  <a href="https://wa.me/601121836240" class="whatsapp-float-btn" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Custom Booking core handler -->
+  <script src="booking.js"></script>
+</body>
+</html>

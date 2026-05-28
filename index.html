@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墨韵 Mòyùn Tattoo Studio — Traditional Japanese & Asian Cultural Ink</title>
+  
+  <!-- Premium Google Typography Fonts Loader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Serif+JP:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for clean UI elements -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Core Layout Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- Three.js (r128) for high-performance WebGL 3D Point Cloud -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- GSAP & ScrollTrigger Core + TextPlugin for character animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       HERO SCENE: WEBGL THREE.JS CANVAS & OVERLAYS
+       ════════════════════════════════════════ -->
+  <section class="hero-section" id="hero">
+    <!-- WebGL Particle Renderer Canvas -->
+    <canvas id="koi-canvas"></canvas>
+    
+    <!-- Hero Overlay Layer -->
+    <div class="hero-overlay">
+      <div class="hero-brand-block">
+        <img src="logo.jpg" alt="墨韵 Mòyùn Logo" class="brand-logo-img">
+        <p class="brand-sub-tagline" id="hero-tagline-text"></p>
+        
+        <div class="hero-cta-group">
+          <a href="booking.html" class="btn-hero-cta">Enter the Studio <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <span class="indicator-line"></span>
+      <span class="indicator-text">SCROLL TO UNRAVEL</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 2: STUDIO STORY
+       ════════════════════════════════════════ -->
+  <section class="studio-story" id="story">
+    <div class="story-container">
+      
+      <!-- Left Column: SVG Brush Stroke and multiply overlay -->
+      <div class="story-visual-panel">
+        <svg class="story-brush-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path class="brush-path-drawing" d="M10,20 C30,10 50,45 60,60 C70,75 80,95 90,80 C95,72 85,50 65,30 C50,15 25,25 35,55 C45,85 75,75 85,50" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="story-photo-frame" style="background-image: url('interior.jpg');"></div>
+      </div>
+      
+      <!-- Right Column: Editorial brand statements -->
+      <div class="story-content-panel">
+        <span class="t-label">Our Heritage</span>
+        <h2 class="story-line">Ancient Ink.</h2>
+        <h2 class="story-line">Living Skin.</h2>
+        
+        <p class="story-paragraph story-line">Mòyùn was born from a single belief — that a tattoo is not decoration. It is a record. A ritual. A second skin that carries meaning long after the needle lifts.</p>
+        <p class="story-paragraph story-line">Located in the heart of Johor Bahru, we blend traditional Japanese Irezumi structures with personal narrative layouts in a serene, fine-art atelier environment.</p>
+        
+        <!-- Stats block -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3 class="stat-number" data-target="5">0</h3>
+            <span class="stat-label">Years of Mastery</span>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number" data-target="8">0</h3>
+            <span class="stat-label">Master Artists</span>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number" data-target="500">0</h3>
+            <span class="stat-label">Stories Inked</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 3: THE ART — HORIZONTAL PINNED GALLERY
+       ════════════════════════════════════════ -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-title-wrapper">
+      <h2 class="blend-heading" id="blend-art-title">THE ART</h2>
+    </div>
+    
+    <!-- Pinned Horizontal Scroll container -->
+    <div class="horizontal-pin-viewport">
+      <div class="gallery-track">
+        
+        <!-- Card 1 -->
+        <div class="gallery-card">
+          <div class="card-ink-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80" alt="Irezumi Dragon back piece">
+          <div class="card-caption">
+            <h4>Traditional Irezumi</h4>
+            <p>Kenji Mori — Studio Classic</p>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="gallery-card">
+          <div class="card-ink-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=600&q=80" alt="Fine Line Botanical tattoo">
+          <div class="card-caption">
+            <h4>Delicate Cherry Blossom</h4>
+            <p>Aiko Sato — Ink Wash Skin</p>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="gallery-card">
+          <div class="card-ink-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1590246814883-57c511e76523?auto=format&fit=crop&w=600&q=80" alt="Mythological narrative sleeve">
+          <div class="card-caption">
+            <h4>Mythological Narrative</h4>
+            <p>Ryu Nakamura — Full Sleeve</p>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="gallery-card">
+          <div class="card-ink-overlay"></div>
+          <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?auto=format&fit=crop&w=600&q=80" alt="Cultural Batik dragon fusion">
+          <div class="card-caption">
+            <h4>Malay Batik Fusion</h4>
+            <p>Mei Tanaka — Cultural Bridge</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 4: MEET THE ARTISTS
+       ════════════════════════════════════════ -->
+  <section class="artists-section" id="artists">
+    <div class="artists-title-wrapper">
+      <h2 class="blend-heading" id="blend-artists-title">THE ARTISTS</h2>
+    </div>
+    
+    <div class="artists-grid">
+      
+      <!-- Artist 1 -->
+      <div class="artist-card glassmorphic" onclick="openArtistProfile('kenji')">
+        <div class="artist-photo" style="background-image: url('artist_kenji.png');"></div>
+        <div class="artist-brief">
+          <h3>Kenji Mori</h3>
+          <p class="artist-title">The Traditionalist</p>
+          <span class="artist-underline"></span>
+        </div>
+      </div>
+      
+      <!-- Artist 2 -->
+      <div class="artist-card glassmorphic" onclick="openArtistProfile('aiko')">
+        <div class="artist-photo" style="background-image: url('artist_aiko.png');"></div>
+        <div class="artist-brief">
+          <h3>Aiko Sato</h3>
+          <p class="artist-title">The Fine Line Poet</p>
+          <span class="artist-underline"></span>
+        </div>
+      </div>
+      
+      <!-- Artist 3 -->
+      <div class="artist-card glassmorphic" onclick="openArtistProfile('ryu')">
+        <div class="artist-photo" style="background-image: url('artist_ryu.png');"></div>
+        <div class="artist-brief">
+          <h3>Ryu Nakamura</h3>
+          <p class="artist-title">The Storyteller</p>
+          <span class="artist-underline"></span>
+        </div>
+      </div>
+      
+      <!-- Artist 4 -->
+      <div class="artist-card glassmorphic" onclick="openArtistProfile('mei')">
+        <div class="artist-photo" style="background-image: url('artist_mei.png');"></div>
+        <div class="artist-brief">
+          <h3>Mei Tanaka</h3>
+          <p class="artist-title">The Cultural Bridge</p>
+          <span class="artist-underline"></span>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- ARTIST BIO PROFILE DRAWER (Slide up bottom) -->
+    <div class="artist-drawer-overlay" id="artist-drawer-overlay" onclick="closeArtistProfile()">
+      <div class="artist-profile-drawer" onclick="event.stopPropagation()">
+        <button type="button" class="btn-drawer-close" onclick="closeArtistProfile()"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="drawer-layout">
+          <div class="drawer-photo" id="drawer-artist-photo"></div>
+          <div class="drawer-details">
+            <span class="t-label" id="drawer-artist-speciality">Irezumi Specialist</span>
+            <h2 id="drawer-artist-name">Artist Name</h2>
+            <p class="drawer-style-desc" id="drawer-artist-desc">Detailed style description goes here...</p>
+            
+            <div class="drawer-metadata">
+              <div>
+                <strong>Experience</strong>
+                <span id="drawer-artist-exp">12 Years Mastery</span>
+              </div>
+              <div>
+                <strong>Signature</strong>
+                <span id="drawer-artist-sig">Every piece tells a story.</span>
+              </div>
+            </div>
+            
+            <a href="booking.html" class="btn-primary" id="drawer-booking-link">Book Your Session →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 5: THE RITUAL — HOW IT WORKS
+       ════════════════════════════════════════ -->
+  <section class="ritual-section" id="ritual">
+    <div class="ritual-title-wrapper">
+      <h2 class="blend-heading" id="blend-ritual-title">THE RITUAL</h2>
+    </div>
+    
+    <div class="ritual-steps-grid">
+      <!-- Step 1 -->
+      <div class="ritual-step">
+        <span class="ritual-num">01</span>
+        <div class="ritual-icon-wrapper">
+          <svg viewBox="0 0 100 100">
+            <path class="brush-stroke-vector" d="M10,50 C30,30 70,30 90,50 C80,70 20,70 10,50 Z" fill="none" stroke="#C9A84C" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="300"/>
+          </svg>
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <h4>Consult</h4>
+        <p>Share your vision, dimensions, and canvas ideas with your artist over tea.</p>
+      </div>
+      
+      <!-- Step 2 -->
+      <div class="ritual-step">
+        <span class="ritual-num">02</span>
+        <div class="ritual-icon-wrapper">
+          <svg viewBox="0 0 100 100">
+            <path class="brush-stroke-vector" d="M50,10 C70,30 70,70 50,90 C30,70 30,30 50,10 Z" fill="none" stroke="#C9A84C" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="300"/>
+          </svg>
+          <i class="fa-solid fa-compass-drafting"></i>
+        </div>
+        <h4>Design</h4>
+        <p>Your narrative is handcrafted into custom illustrations and sketch layouts.</p>
+      </div>
+      
+      <!-- Step 3 -->
+      <div class="ritual-step">
+        <span class="ritual-num">03</span>
+        <div class="ritual-icon-wrapper">
+          <svg viewBox="0 0 100 100">
+            <path class="brush-stroke-vector" d="M10,10 C50,30 50,70 90,90 C50,70 50,30 10,10 Z" fill="none" stroke="#C9A84C" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="300"/>
+          </svg>
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h4>Ink</h4>
+        <p>The ritual begins. Precision, patience, and custom carbon ink applied to skin.</p>
+      </div>
+      
+      <!-- Step 4 -->
+      <div class="ritual-step">
+        <span class="ritual-num">04</span>
+        <div class="ritual-icon-wrapper">
+          <svg viewBox="0 0 100 100">
+            <path class="brush-stroke-vector" d="M10,90 C30,70 70,30 90,10 C70,30 30,70 10,90 Z" fill="none" stroke="#C9A84C" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="300"/>
+          </svg>
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h4>Heal</h4>
+        <p>Proper traditional aftercare ensures the custom pigments remain vibrant forever.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 6: BOOK CTA (Vermillion Bleed Wash)
+       ════════════════════════════════════════ -->
+  <section class="cta-section" id="cta">
+    <div class="cta-wash"></div>
+    <div class="cta-content">
+      <h2 class="blend-heading" id="blend-cta-title">BEGIN YOUR<br>JOURNEY 墨</h2>
+      <a href="booking.html" class="btn-cta-submit">Book Your Session <i class="fa-solid fa-scissors"></i></a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 7: FOOTER
+       ════════════════════════════════════════ -->
+  <footer class="studio-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>墨韵 MÒYÙN</h2>
+        <p class="tag">WHERE ANCIENT INK MEETS LIVING SKIN</p>
+        <p class="desc">A quiet, premium sanctuary honoring Asian cultural tattoo arts. Located at the crossroads of Malaysian batik and heritage Kyoto Irezumi.</p>
+      </div>
+      
+      <div class="footer-hours">
+        <h5>Atelier Hours</h5>
+        <p>Tuesday – Sunday</p>
+        <p class="highlight">11:00 AM – 8:00 PM</p>
+        <p>Closed on Monday</p>
+      </div>
+      
+      <div class="footer-address">
+        <h5>The Atelier</h5>
+        <p>No. 18, Jalan Sentosa 5,</p>
+        <p>Taman Sentosa, 80150</p>
+        <p>Johor Bahru, Johor, Malaysia</p>
+        <p class="highlight"><a href="https://maps.google.com/?q=No.+18,+Jalan+Sentosa+5,+Taman+Sentosa+Johor+Bahru" target="_blank">📍 Open in Google Maps</a></p>
+      </div>
+      
+      <div class="footer-socials">
+        <h5>Connect</h5>
+        <div class="social-links-row">
+          <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/601121836240" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p class="contact">hello@moyuntattoo.com</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>&copy; 2026 Mòyùn Tattoo Studio. All rights reserved.</span>
+      <span class="portal-trigger-wrap"><a href="#" class="admin-portal-link" onclick="openAdminGate(event)">Atelier Portal 墨</a></span>
+      <span>Pristine Asian Cultural Fine Art Design</span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Contact Button -->
+  <a href="https://wa.me/601121836240" class="whatsapp-float-btn" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ADMINISTRATIVE PASSCODE GATE MODAL -->
+  <div class="passcode-modal-overlay" id="passcode-gate-overlay" onclick="closeAdminGate()">
+    <div class="passcode-card glassmorphic" onclick="event.stopPropagation()">
+      <button type="button" class="btn-passcode-close" onclick="closeAdminGate()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <span class="passcode-seal">墨</span>
+      <h3>Atelier Portal</h3>
+      <p>Enter the administrative passcode to access records.</p>
+      
+      <!-- Passcode dots visualization -->
+      <div class="passcode-dots-row">
+        <span class="passcode-dot"></span>
+        <span class="passcode-dot"></span>
+        <span class="passcode-dot"></span>
+        <span class="passcode-dot"></span>
+      </div>
+      
+      <!-- Custom virtual numpad -->
+      <div class="numpad-grid">
+        <button type="button" class="numpad-btn" onclick="pressNum(1)">1</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(2)">2</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(3)">3</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(4)">4</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(5)">5</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(6)">6</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(7)">7</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(8)">8</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(9)">9</button>
+        <button type="button" class="numpad-btn clear" onclick="pressNum('C')">Clear</button>
+        <button type="button" class="numpad-btn" onclick="pressNum(0)">0</button>
+        <button type="button" class="numpad-btn submit" onclick="pressNum('E')"><i class="fa-solid fa-check"></i></button>
+      </div>
+      
+      <div class="passcode-feedback" id="passcode-error-msg">Incorrect Passcode</div>
+    </div>
+  </div>
+
+  <!-- Custom script loader -->
+  <script src="script.js"></script>
+</body>
+</html>
